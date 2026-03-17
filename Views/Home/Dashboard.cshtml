@@ -1,0 +1,56 @@
+@{
+    ViewBag.Title = "Claims Dashboard";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h2 style="margin:0">Claims Dashboard</h2>
+    @using (Html.BeginForm("Logout", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Logout</button>
+    }
+</div>
+
+<p style="color:#555;">
+    These are all claims in your current identity cookie. 
+    Key ones to check: <strong>sso_type</strong>, <strong>id_token</strong>, <strong>sub</strong>, <strong>email</strong>.
+</p>
+
+@{
+    var claims = ViewBag.Claims as IEnumerable<System.Security.Claims.Claim>;
+}
+
+@if (claims != null)
+{
+    <table>
+        <thead>
+            <tr>
+                <th style="width:35%">Claim Type</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in claims)
+            {
+                <tr>
+                    <td>@c.Type</td>
+                    <td>
+                        @if (c.Type == "id_token" && c.Value.Length > 80)
+                        {
+                            <span style="font-family:monospace; font-size:12px;">@c.Value.Substring(0, 60)<span style="color:#aaa;">…(truncated)</span></span>
+                        }
+                        else
+                        {
+                            @c.Value
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No claims found.</p>
+}
+

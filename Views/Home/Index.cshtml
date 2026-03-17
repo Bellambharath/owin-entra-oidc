@@ -1,0 +1,38 @@
+@{
+    ViewBag.Title = "Home";
+}
+
+<h2 style="margin-top:0">Welcome</h2>
+
+@{
+    var ci       = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var idpClaim = (ci != null) ? ci.FindFirst("sso_type") : null;
+    var idpSource = (idpClaim != null && !string.IsNullOrEmpty(idpClaim.Value)) ? idpClaim.Value : "unknown";
+    var badgeClass = idpSource == "azure_entra" ? "badge-entra" : "badge-sso";
+}
+
+<p>
+    Logged in as: <strong>@User.Identity.Name</strong>
+    &nbsp;<span class="badge @badgeClass">@idpSource</span>
+</p>
+
+<p>
+    <a href="/Home/Dashboard" class="btn btn-primary">View All Claims</a>
+</p>
+
+<hr style="margin: 24px 0;" />
+
+<h4>Test Logout flow</h4>
+<p style="color:#555; font-size:14px;">
+    Logout reads your <strong>sso_type</strong> claim and signs out the correct OIDC scheme:
+    <br />
+    &bull; <strong>azure_entra</strong> → signs out <strong>EntraOidc</strong> + cookie<br />
+    &bull; <strong>custom_sso</strong> → signs out <strong>CustomSsoOidc</strong> + cookie
+</p>
+
+@using (Html.BeginForm("Logout", "Account", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Logout</button>
+}
+

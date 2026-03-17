@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - SsoDemo</title>
+    <style>
+        body { font-family: Segoe UI, Arial, sans-serif; margin: 0; background: #f5f5f5; }
+        .navbar { background: #0078d4; padding: 12px 24px; color: white; display: flex; align-items: center; justify-content: space-between; }
+        .navbar a { color: white; text-decoration: none; font-weight: 600; font-size: 18px; }
+        .navbar .nav-links a { margin-left: 20px; font-size: 14px; font-weight: normal; }
+        .container { max-width: 960px; margin: 40px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.1); padding: 32px; }
+        .btn { display: inline-block; padding: 8px 20px; border-radius: 4px; text-decoration: none; font-size: 14px; cursor: pointer; border: none; }
+        .btn-primary { background: #0078d4; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn + .btn { margin-left: 8px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e0e0e0; font-size: 13px; }
+        th { background: #f0f0f0; font-weight: 600; }
+        td:first-child { color: #555; word-break: break-all; max-width: 300px; }
+        td:last-child { word-break: break-all; }
+        .alert-error { background: #fff0f0; border: 1px solid #f5c6cb; color: #721c24; padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .badge-sso { background: #e3f2fd; color: #0d47a1; }
+        .badge-entra { background: #e8f5e9; color: #1b5e20; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">SsoDemo</a>
+        <div class="nav-links">
+            @if (Request.IsAuthenticated)
+            {
+                <a href="/Home/Dashboard">Claims</a>
+                using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { style = "display:inline" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger" style="margin-left:20px; padding:5px 14px; font-size:13px;">Logout</button>
+                }
+            }
+            else
+            {
+                <a href="/Account/Login">Login</a>
+            }
+        </div>
+    </div>
+    <div class="container">
+        <div class="card">
+            @RenderBody()
+        </div>
+    </div>
+</body>
+</html>

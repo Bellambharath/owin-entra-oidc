@@ -1,0 +1,34 @@
+@{
+    ViewBag.Title = "Login";
+}
+
+<h2 style="margin-top:0">Login</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert-error">
+        Authentication failed: <strong>@ViewBag.Error</strong>
+    </div>
+}
+
+<p style="color:#555; margin-bottom:28px;">Choose your login method below.</p>
+
+<table style="width:auto; border:none;">
+    <tr>
+        <td style="border:none; padding: 8px 0;">
+            <a href="/Account/SSOLogin?LoginChoice=sso" class="btn btn-primary">
+                Login via Custom SSO
+            </a>
+        </td>
+       
+    </tr>
+    
+    <tr>
+        <td style="border:none; padding: 8px 0;">
+            <a href="/Account/SSOLogin?LoginChoice=entra" class="btn btn-primary" style="background:#107c10;">
+                Login via Microsoft Entra
+            </a>
+        </td>
+        
+    </tr>
+</table>
